@@ -16,7 +16,8 @@ from pathlib import Path
 from palette import MONO, THEMES
 
 W, H = 1000, 124
-L, R = 8, 984               # plot x range
+HEAD_X = 8                  # header text x
+L, R = 44, 984              # plot x range (left room for the y axis)
 TOP, BOTTOM = 40, 94        # plot y range
 MONTH_Y = 114
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -67,17 +68,36 @@ def month_labels(weeks, xs):
     return "".join(out)
 
 
+def y_scale(peak):
+    """A round top value and tick step: at most 3 steps of 1, 2, 2.5 or 5 x 10^k."""
+    step, k = 1, 1
+    while True:
+        for m in (1, 2, 2.5, 5):
+            step = m * k
+            if peak <= 3 * step:
+                return step * max(1, -(-peak // step)), step
+        k *= 10
+
+
+def fmt(v):
+    return f"{v / 1000:g}k" if v >= 1000 else f"{v:g}"
+
+
 def build(total, weeks, t):
     counts = [c for _, c in weeks]
     peak = max(counts)
+    top, step = y_scale(peak)
     n = len(counts)
     xs = [L + i * (R - L) / (n - 1) for i in range(n)]
-    pts = [(x, BOTTOM - c / (peak or 1) * (BOTTOM - TOP)) for x, c in zip(xs, counts)]
+    ypos = lambda v: BOTTOM - v / top * (BOTTOM - TOP)
+    pts = [(x, ypos(c)) for x, c in zip(xs, counts)]
     line = smooth(pts)
     ex, ey = pts[-1]
     this_week = counts[-1]
     dot = t["a2"] if this_week else t["muted"]
-    grid = "".join(f'<line class="grid" x1="{L}" y1="{y:.1f}" x2="{R}" y2="{y:.1f}"/>' for y in (TOP, (TOP + BOTTOM) / 2))
+    ticks = [i * step for i in range(int(round(top / step)) + 1)]
+    grid = "".join(f'<line class="grid" x1="{L}" y1="{ypos(v):.1f}" x2="{R}" y2="{ypos(v):.1f}"/>' for v in ticks[1:])
+    grid += "".join(f'<text class="small" x="{L - 8}" y="{ypos(v) + 3.5:.1f}" text-anchor="end">{fmt(v)}</text>' for v in ticks)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{total} contributions in the last 12 months, {this_week} this week">
 <defs>
   <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0">
@@ -109,7 +129,7 @@ def build(total, weeks, t):
     .line {{ stroke-dashoffset: 0; }} .area, .end {{ opacity: 1; }} .ping {{ display: none; }}
   }}
 </style>
-<text class="head" x="{L}" y="18"><tspan class="num">{total:,}</tspan> contributions · last 12 months</text>
+<text class="head" x="{HEAD_X}" y="18"><tspan class="num">{total:,}</tspan> contributions · last 12 months</text>
 <text class="head" x="{R}" y="18" text-anchor="end"><tspan class="dot">●</tspan> <tspan class="num">{this_week}</tspan> this week</text>
 <text class="small" x="{R}" y="{TOP - 5}" text-anchor="end">peak {peak}/wk</text>
 {grid}
