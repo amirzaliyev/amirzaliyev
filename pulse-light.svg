@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 124" width="1000" height="124" role="img" aria-label="7101 contributions in the last 12 months, 256 this week">
+<defs>
+  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+    <stop offset="0" stop-color="#6a48f5"/><stop offset=".55" stop-color="#1f78dc"/><stop offset="1" stop-color="#0c9c7c"/>
+  </linearGradient>
+  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1f78dc" stop-opacity=".18"/><stop offset="1" stop-color="#1f78dc" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<style>
+  text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  .head { font-size: 13px; fill: #69707a; }
+  .num { fill: #14171c; }
+  .small { font-size: 10.5px; fill: #69707a; }
+  .dot { fill: #0c9c7c; }
+  .grid { stroke: #69707a; stroke-opacity: .18; stroke-dasharray: 2 4; }
+  .base { stroke: #69707a; stroke-opacity: .3; }
+  .line { fill: none; stroke: url(#g); stroke-width: 2; stroke-linejoin: round;
+          stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 2.4s cubic-bezier(.4,0,.2,1) .2s forwards; }
+  .area { fill: url(#area); opacity: 0; animation: show 1.2s ease 1.6s forwards; }
+  .end { opacity: 0; animation: show .3s ease 2.5s forwards; }
+  .ping { fill: none; stroke: #0c9c7c; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center;
+          animation: ping 2s ease-out 2.6s infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes ping { 0% { opacity: .9; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .line { stroke-dashoffset: 0; } .area, .end { opacity: 1; } .ping { display: none; }
+  }
+</style>
+<text class="head" x="8" y="18"><tspan class="num">7,101</tspan> contributions · last 12 months</text>
+<text class="head" x="984" y="18" text-anchor="end"><tspan class="dot">●</tspan> <tspan class="num">256</tspan> this week</text>
+<text class="small" x="984" y="35" text-anchor="end">peak 1164/wk</text>
+<line class="grid" x1="44" y1="76.0" x2="984" y2="76.0"/><line class="grid" x1="44" y1="58.0" x2="984" y2="58.0"/><line class="grid" x1="44" y1="40.0" x2="984" y2="40.0"/><text class="small" x="36" y="97.5" text-anchor="end">0</text><text class="small" x="36" y="79.5" text-anchor="end">500</text><text class="small" x="36" y="61.5" text-anchor="end">1k</text><text class="small" x="36" y="43.5" text-anchor="end">1.5k</text>
+<line class="base" x1="44" y1="94" x2="984" y2="94"/>
+<text class="small" x="62.1" y="114">Jan</text><text class="small" x="134.4" y="114">Feb</text><text class="small" x="206.7" y="114">Mar</text><text class="small" x="297.1" y="114">Apr</text><text class="small" x="369.4" y="114">May</text><text class="small" x="459.8" y="114">Jun</text><text class="small" x="532.1" y="114">Jul</text><text class="small" x="604.4" y="114">Aug</text><text class="small" x="694.8" y="114">Sep</text><text class="small" x="767.1" y="114">Oct</text><text class="small" x="839.4" y="114">Nov</text><text class="small" x="929.8" y="114">Dec</text>
+<path class="area" d="M44.0 93.9C47.0 93.8 56.1 93.6 62.1 93.4C68.1 93.1 74.1 92.6 80.2 92.6C86.2 92.7 92.2 93.4 98.2 93.5C104.3 93.7 110.3 93.6 116.3 93.4C122.3 93.2 128.4 92.4 134.4 92.4C140.4 92.4 146.4 93.2 152.5 93.3C158.5 93.4 164.5 93.1 170.5 93.1C176.6 93.1 182.6 93.5 188.6 93.5C194.6 93.5 200.7 93.1 206.7 93.1C212.7 93.1 218.7 93.5 224.8 93.5C230.8 93.4 236.8 92.9 242.8 92.7C248.9 92.5 254.9 92.4 260.9 92.3C266.9 92.2 273.0 92.3 279.0 92.2C285.0 92.0 291.1 91.2 297.1 91.3C303.1 91.5 309.1 93.1 315.2 93.3C321.2 93.5 327.2 92.5 333.2 92.6C339.3 92.6 345.3 93.5 351.3 93.6C357.3 93.7 363.4 93.2 369.4 93.1C375.4 92.9 381.4 92.8 387.5 92.6C393.5 92.4 399.5 92.3 405.5 92.1C411.6 92.0 417.6 91.6 423.6 91.6C429.6 91.6 435.7 92.0 441.7 92.2C447.7 92.4 453.7 93.2 459.8 93.1C465.8 92.9 471.8 91.8 477.8 91.5C483.9 91.2 489.9 91.3 495.9 91.4C501.9 91.5 508.0 91.7 514.0 92.0C520.0 92.3 526.1 93.1 532.1 93.2C538.1 93.4 544.1 93.2 550.2 93.1C556.2 93.0 562.2 93.1 568.2 92.9C574.3 92.8 580.3 92.3 586.3 92.2C592.3 92.1 598.4 92.1 604.4 92.1C610.4 92.0 616.4 92.2 622.5 91.7C628.5 91.2 634.5 88.8 640.5 89.1C646.6 89.5 652.6 93.3 658.6 94.0C664.6 94.0 670.7 93.6 676.7 93.2C682.7 92.9 688.7 92.6 694.8 92.1C700.8 91.6 706.8 91.3 712.8 90.1C718.9 89.0 724.9 88.6 730.9 85.4C736.9 82.2 743.0 70.6 749.0 70.7C755.0 70.8 761.1 85.1 767.1 85.9C773.1 86.7 779.1 78.1 785.2 75.5C791.2 72.9 797.2 67.4 803.2 70.2C809.3 73.0 815.3 88.8 821.3 92.3C827.3 94.0 833.4 93.1 839.4 91.0C845.4 89.0 851.4 80.7 857.5 80.2C863.5 79.7 869.5 86.2 875.5 88.1C881.6 90.0 887.6 92.0 893.6 91.6C899.6 91.1 905.7 87.7 911.7 85.3C917.7 83.0 923.7 78.5 929.8 77.4C935.8 76.4 941.8 83.2 947.8 79.0C953.9 74.8 959.9 51.1 965.9 52.1C971.9 53.1 981.0 79.3 984.0 84.8L984.0 94L44 94Z"/>
+<path class="line" d="M44.0 93.9C47.0 93.8 56.1 93.6 62.1 93.4C68.1 93.1 74.1 92.6 80.2 92.6C86.2 92.7 92.2 93.4 98.2 93.5C104.3 93.7 110.3 93.6 116.3 93.4C122.3 93.2 128.4 92.4 134.4 92.4C140.4 92.4 146.4 93.2 152.5 93.3C158.5 93.4 164.5 93.1 170.5 93.1C176.6 93.1 182.6 93.5 188.6 93.5C194.6 93.5 200.7 93.1 206.7 93.1C212.7 93.1 218.7 93.5 224.8 93.5C230.8 93.4 236.8 92.9 242.8 92.7C248.9 92.5 254.9 92.4 260.9 92.3C266.9 92.2 273.0 92.3 279.0 92.2C285.0 92.0 291.1 91.2 297.1 91.3C303.1 91.5 309.1 93.1 315.2 93.3C321.2 93.5 327.2 92.5 333.2 92.6C339.3 92.6 345.3 93.5 351.3 93.6C357.3 93.7 363.4 93.2 369.4 93.1C375.4 92.9 381.4 92.8 387.5 92.6C393.5 92.4 399.5 92.3 405.5 92.1C411.6 92.0 417.6 91.6 423.6 91.6C429.6 91.6 435.7 92.0 441.7 92.2C447.7 92.4 453.7 93.2 459.8 93.1C465.8 92.9 471.8 91.8 477.8 91.5C483.9 91.2 489.9 91.3 495.9 91.4C501.9 91.5 508.0 91.7 514.0 92.0C520.0 92.3 526.1 93.1 532.1 93.2C538.1 93.4 544.1 93.2 550.2 93.1C556.2 93.0 562.2 93.1 568.2 92.9C574.3 92.8 580.3 92.3 586.3 92.2C592.3 92.1 598.4 92.1 604.4 92.1C610.4 92.0 616.4 92.2 622.5 91.7C628.5 91.2 634.5 88.8 640.5 89.1C646.6 89.5 652.6 93.3 658.6 94.0C664.6 94.0 670.7 93.6 676.7 93.2C682.7 92.9 688.7 92.6 694.8 92.1C700.8 91.6 706.8 91.3 712.8 90.1C718.9 89.0 724.9 88.6 730.9 85.4C736.9 82.2 743.0 70.6 749.0 70.7C755.0 70.8 761.1 85.1 767.1 85.9C773.1 86.7 779.1 78.1 785.2 75.5C791.2 72.9 797.2 67.4 803.2 70.2C809.3 73.0 815.3 88.8 821.3 92.3C827.3 94.0 833.4 93.1 839.4 91.0C845.4 89.0 851.4 80.7 857.5 80.2C863.5 79.7 869.5 86.2 875.5 88.1C881.6 90.0 887.6 92.0 893.6 91.6C899.6 91.1 905.7 87.7 911.7 85.3C917.7 83.0 923.7 78.5 929.8 77.4C935.8 76.4 941.8 83.2 947.8 79.0C953.9 74.8 959.9 51.1 965.9 52.1C971.9 53.1 981.0 79.3 984.0 84.8" pathLength="100"/>
+<g class="end"><circle class="ping" cx="984.0" cy="84.8" r="5"/><circle class="dot" cx="984.0" cy="84.8" r="3.5"/></g>
+</svg>
